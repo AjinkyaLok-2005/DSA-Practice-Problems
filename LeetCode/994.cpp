@@ -1,3 +1,8 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
 class Solution {
 public:
     typedef pair<int, int> p;
@@ -62,3 +67,20 @@ public:
         return freshCount == 0 ? (minutes-1) : -1;
     }
 };
+
+int main() {
+    int m, n;
+    cout << "Enter rows and columns: ";
+    cin >> m >> n;
+
+    vector<vector<int>> grid(m, vector<int>(n));
+    cout << "Enter grid (0 = empty, 1 = fresh, 2 = rotten):\n";
+    for(int i = 0; i < m; i++)
+        for(int j = 0; j < n; j++)
+            cin >> grid[i][j];
+
+    Solution sol;
+    cout << "Minutes needed: " << sol.orangesRotting(grid) << endl;
+
+    return 0;
+}
